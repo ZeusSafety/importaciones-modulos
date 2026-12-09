@@ -22,7 +22,8 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
 
-  --ease-zeus: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Alineado a ZEUS_SAFETY (sidebar enter / shell). */
+  --ease-zeus: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /*
@@ -201,4 +202,273 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Iconos del sidebar — mismo patrón que ZEUS_SAFETY (#E9F1FF + glifo navy).
+   No forzar fill: los HiOutline* son stroke-only y se “rompen” con fill. */
+.zeus-sidebar .zeus-sidebar-mod-icon {
+  background: #e9f1ff !important;
+  color: #002d5a !important;
+  border: 1px solid rgb(0 45 90 / 0.08);
+  box-shadow: 0 1px 2px rgb(0 45 90 / 0.05);
+}
+
+.zeus-sidebar .zeus-sidebar-mod-icon svg {
+  color: #002d5a !important;
+  fill: none !important;
+  stroke: currentColor;
+  opacity: 1 !important;
+}
+
+.zeus-sidebar .zeus-sidebar-mod-icon--active {
+  background: #002d5a !important;
+  color: #ffffff !important;
+  border-color: #002d5a;
+  box-shadow: 0 2px 8px rgb(0 45 90 / 0.22);
+}
+
+.zeus-sidebar .zeus-sidebar-mod-icon--active svg {
+  color: #ffffff !important;
+  stroke: currentColor;
+  fill: none !important;
+}
+
+/* Shell oscuro: textos explícitos (slate está remapeado y dark:text-slate-100 queda ilegible). */
+html.dark .zeus-app-header {
+  background-color: #0f172a !important;
+  border-color: rgb(51 65 85 / 0.8) !important;
+}
+
+html.dark .zeus-app-header-title {
+  color: #cbd5e1 !important;
+}
+
+/* Botones del header: slate remapeado invertiría dark:bg-slate-800 a blanco. */
+html.dark .zeus-app-header button.rounded-full {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #cbd5e1 !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .zeus-app-header button.rounded-full:hover {
+  background-color: #334155 !important;
+  border-color: #64748b !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .zeus-app-header button.rounded-full[aria-label*="claro"],
+html.dark .zeus-app-header button.rounded-full[title="Modo claro"] {
+  color: #fcd34d !important;
+}
+
+html.dark .zeus-app-header button.rounded-full[aria-label*="claro"]:hover,
+html.dark .zeus-app-header button.rounded-full[title="Modo claro"]:hover {
+  color: #fde68a !important;
+}
+
+html.dark .zeus-sidebar {
+  background-color: #0f172a !important;
+  color: #e2e8f0;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-section-title {
+  color: #94a3b8 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-module-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-module-btn:hover {
+  background: rgb(59 130 246 / 0.12) !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-module-btn--active {
+  background: rgb(59 130 246 / 0.18) !important;
+  border-left-color: #3b82f6 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-module-label {
+  color: inherit !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-chevron {
+  color: #64748b !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-module-btn--active .zeus-sidebar-chevron {
+  color: #93c5fd !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-submenu-panel {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-subitem {
+  color: #94a3b8 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-subitem:hover {
+  background: rgb(59 130 246 / 0.12) !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-subitem--active {
+  background: #334155 !important;
+  border-left-color: #3b82f6 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-subitem--active span,
+html.dark .zeus-sidebar .zeus-sidebar-subitem span {
+  color: inherit !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-mod-icon {
+  background: #1e3a5f !important;
+  color: #93c5fd !important;
+  border-color: rgb(147 197 253 / 0.25) !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35) !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-mod-icon svg {
+  color: #93c5fd !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-mod-icon--active {
+  background: #003b75 !important;
+  border-color: #003b75 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgb(0 59 117 / 0.45) !important;
+}
+
+html.dark .zeus-sidebar .zeus-sidebar-mod-icon--active svg {
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   Modo oscuro — superficies/textos gray/white (slate ya remapeado;
+   gray/white/hex claros no se remapean y quedan blancos).
+   ============================================================ */
+html.dark .bg-white {
+  background-color: #0f172a;
+}
+
+/* Lienzo de firma: siempre blanco (tinta sobre papel). */
+html.dark .zeus-firma-lienzo,
+html.dark .bg-\[\#ffffff\] {
+  background-color: #ffffff !important;
+}
+
+html.dark .bg-white\/80 {
+  background-color: rgb(15 23 42 / 0.85);
+}
+
+html.dark .bg-white\/50 {
+  background-color: rgb(15 23 42 / 0.5);
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #16233a;
+}
+
+html.dark .bg-gray-50\/60 {
+  background-color: rgb(22 35 58 / 0.65);
+}
+
+html.dark .from-gray-50,
+html.dark .to-white,
+html.dark .from-gray-50.to-white {
+  --tw-gradient-from: #1c2b44 !important;
+  --tw-gradient-to: #0f172a !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-200\/60,
+html.dark .border-gray-200\/70,
+html.dark .border-gray-200\/80,
+html.dark .border-gray-300 {
+  border-color: #334155 !important;
+}
+
+html.dark .text-gray-900 {
+  color: #f1f5f9;
+}
+
+html.dark .text-gray-800 {
+  color: #e2e8f0;
+}
+
+html.dark .text-gray-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-gray-600 {
+  color: #94a3b8;
+}
+
+html.dark .text-gray-500 {
+  color: #94a3b8;
+}
+
+html.dark .text-\[\#002D5A\] {
+  color: #93c5fd;
+}
+
+html.dark .bg-\[\#E9F1FF\] {
+  background-color: color-mix(in srgb, #3b82f6 14%, #0f172a) !important;
+}
+
+html.dark .bg-\[\#D9E7F7\] {
+  background-color: color-mix(in srgb, #3b82f6 18%, #0f172a) !important;
+}
+
+html.dark .bg-\[\#C8DBF0\],
+html.dark .bg-\[\#B7D0EB\],
+html.dark .bg-\[\#A6C5E6\],
+html.dark .bg-\[\#95BAE1\],
+html.dark .bg-\[\#84AFDC\],
+html.dark .bg-\[\#73A4D7\] {
+  background-color: color-mix(in srgb, #3b82f6 16%, #0f172a) !important;
+}
+
+html.dark .text-\[\#002D5A\],
+html.dark .text-\[\#003B75\],
+html.dark .text-\[\#0B4A8F\],
+html.dark .text-\[\#1260B0\],
+html.dark .text-\[\#1A6FC4\],
+html.dark .text-\[\#1E4F8C\] {
+  color: #93c5fd !important;
+}
+
+/* Modal: dark:slate-* con remapeo queda al revés → hex ZEUS */
+html.dark .zeus-modal {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+}
+
+html.dark .zeus-modal-header,
+html.dark .zeus-modal-body {
+  background-color: #0f172a !important;
+  border-color: #475569 !important;
+}
+
+html.dark .zeus-modal-header h2 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .zeus-modal-header p {
+  color: #94a3b8 !important;
+}
+
+html.dark .zeus-modal-footer {
+  background: linear-gradient(to right, #1e293b, #0f172a) !important;
+  border-color: #475569 !important;
 }
