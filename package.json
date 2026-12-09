@@ -4,12 +4,15 @@
   "private": true,
   "packageManager": "pnpm@11.24.0",
   "scripts": {
-    "dev": "node init && next dev -p 3001",
-    "build": "node init && next build",
-    "start": "node init && next start -p 3001",
+    "prepare": "node scripts/seguridad/install-hooks.mjs",
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start -p 3001",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "mapa:generar": "node scripts/generar-mapa-mundi.mjs"
+    "mapa:generar": "node scripts/generar-mapa-mundi.mjs",
+    "seguridad:scan": "node scripts/seguridad/scan-malware.mjs",
+    "seguridad:hooks": "node scripts/seguridad/install-hooks.mjs"
   },
   "dependencies": {
     "exceljs": "^4.4.0",
