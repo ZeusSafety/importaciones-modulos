@@ -94,54 +94,62 @@ export function PaginaTablero() {
   return (
     <div className="space-y-6">
       <Aparicion orden={0}>
-        <EncabezadoPagina
-          icono={<HiOutlineViewColumns />}
-          titulo="Tablero Kanban"
-          descripcion="Arrastre las pre-negociaciones entre columnas para cambiar su estado."
-        />
+        <div
+          className="rounded-xl border border-gray-200/60 bg-white p-4 shadow-xl sm:rounded-2xl sm:p-6 dark:border-[#334155]/80 dark:bg-[#0f172a]"
+          style={{ boxShadow: "0px 4px 12px rgba(0,0,0,0.06)", fontFamily: "var(--font-poppins)" }}
+        >
+          <EncabezadoPagina
+            variante="incrustado"
+            icono={<HiOutlineViewColumns />}
+            titulo="Tablero Kanban"
+            descripcion="Arrastre las pre-negociaciones entre columnas para cambiar su estado."
+          />
+
+          <ResultadoConsulta estado={estado} textoCargando="Cargando tablero…" alReintentar={recargarTablero}>
+            {() => (
+              <>
+                <PanelFiltrosPreNegociaciones
+                  filtros={filtros}
+                  alCambiar={setFiltros}
+                  paisesAdicionales={paisesAdicionales}
+                  sinEstado
+                  sinMarco
+                />
+
+                <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
+                  {ESTADOS_PRE_NEGOCIACION.map((columna) => {
+                    const tarjetas = visibles
+                      .filter((p) => p.estado === columna)
+                      .sort((a, b) => b.actualizadoEn.localeCompare(a.actualizadoEn));
+                    return (
+                      <ColumnaKanban
+                        key={columna}
+                        estado={columna}
+                        cantidad={tarjetas.length}
+                        arrastrando={arrastrandoId !== null}
+                        alSoltar={(id) => void mover(id, columna)}
+                      >
+                        {tarjetas.map((p) => (
+                          <TarjetaTablero
+                            key={p.id}
+                            preNegociacion={p}
+                            moviendo={moviendo.has(p.id)}
+                            alAbrir={() => setAbiertaId(p.id)}
+                            alMover={(destino) => void mover(p.id, destino)}
+                            alDuplicar={() => void duplicar(p)}
+                            alIniciarArrastre={() => setArrastrandoId(p.id)}
+                            alTerminarArrastre={() => setArrastrandoId(null)}
+                          />
+                        ))}
+                      </ColumnaKanban>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </ResultadoConsulta>
+        </div>
       </Aparicion>
-
-      <ResultadoConsulta estado={estado} textoCargando="Cargando tablero…" alReintentar={recargarTablero}>
-        {() => (
-          <div className="space-y-4">
-            <Aparicion orden={1}>
-              <PanelFiltrosPreNegociaciones filtros={filtros} alCambiar={setFiltros} paisesAdicionales={paisesAdicionales} sinEstado />
-            </Aparicion>
-
-            <Aparicion orden={2}>
-              <div className="scroll-zeus flex snap-x gap-4 overflow-x-auto pb-2 xl:overflow-visible">
-                {ESTADOS_PRE_NEGOCIACION.map((columna) => {
-                  const tarjetas = visibles
-                    .filter((p) => p.estado === columna)
-                    .sort((a, b) => b.actualizadoEn.localeCompare(a.actualizadoEn));
-                  return (
-                    <ColumnaKanban
-                      key={columna}
-                      estado={columna}
-                      cantidad={tarjetas.length}
-                      arrastrando={arrastrandoId !== null}
-                      alSoltar={(id) => void mover(id, columna)}
-                    >
-                      {tarjetas.map((p) => (
-                        <TarjetaTablero
-                          key={p.id}
-                          preNegociacion={p}
-                          moviendo={moviendo.has(p.id)}
-                          alAbrir={() => setAbiertaId(p.id)}
-                          alMover={(destino) => void mover(p.id, destino)}
-                          alDuplicar={() => void duplicar(p)}
-                          alIniciarArrastre={() => setArrastrandoId(p.id)}
-                          alTerminarArrastre={() => setArrastrandoId(null)}
-                        />
-                      ))}
-                    </ColumnaKanban>
-                  );
-                })}
-              </div>
-            </Aparicion>
-          </div>
-        )}
-      </ResultadoConsulta>
 
       <Modal
         abierto={abierta !== undefined && modo === null}

@@ -140,7 +140,7 @@ export function PanelFirma({ firmante, valor, alCambiar, deshabilitado = false }
         firmado ? "border-zeus-azul/50 shadow-[0_0_0_4px_rgb(0_45_90/0.06)]" : "border-dashed border-slate-300"
       }`}
     >
-      <div className="relative bg-white">
+      <div className="zeus-firma-lienzo relative bg-[#ffffff]">
         <canvas
           ref={lienzo}
           onPointerDown={iniciar}

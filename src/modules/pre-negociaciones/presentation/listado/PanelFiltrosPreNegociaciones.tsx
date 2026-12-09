@@ -21,13 +21,28 @@ interface PropsPanelFiltros {
   sinEstado?: boolean;
   /** Texto del buscador. En el tablero se mantiene el de proveedores. */
   placeholderBusqueda?: string;
+  /** Sin tarjeta propia: para ir dentro de un contenedor de página único (ZEUS). */
+  sinMarco?: boolean;
 }
 
-export function PanelFiltrosPreNegociaciones({ filtros, alCambiar, paisesAdicionales, sinEstado = false, placeholderBusqueda = "Producto, proveedor, puerto…" }: PropsPanelFiltros) {
+export function PanelFiltrosPreNegociaciones({
+  filtros,
+  alCambiar,
+  paisesAdicionales,
+  sinEstado = false,
+  placeholderBusqueda = "Producto, proveedor, puerto…",
+  sinMarco = false,
+}: PropsPanelFiltros) {
   const cambiar = <K extends keyof FiltrosPreNegociaciones>(clave: K, valor: FiltrosPreNegociaciones[K]) => alCambiar({ ...filtros, [clave]: valor });
 
   return (
-    <section className="@container rounded-2xl border border-slate-200/80 bg-superficie p-4 shadow-sm sm:p-5">
+    <section
+      className={`@container ${
+        sinMarco
+          ? "mb-4 rounded-lg border border-slate-200/80 bg-slate-50/60 p-2.5 sm:rounded-xl sm:p-4"
+          : "rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:p-5 dark:border-[#334155]/80 dark:bg-[#0f172a]"
+      }`}
+    >
       <div
         className={`grid items-end gap-3 @xl:grid-cols-2 ${
           sinEstado
@@ -91,7 +106,7 @@ export function PanelFiltrosPreNegociaciones({ filtros, alCambiar, paisesAdicion
           disabled={!hayFiltrosActivos(filtros)}
           onClick={() => alCambiar(FILTROS_INICIALES)}
           title="Limpiar filtros"
-          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 font-display text-xs font-semibold text-slate-600 transition enabled:hover:border-red-300 enabled:hover:bg-red-50 enabled:hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-45 @xl:col-span-2 @5xl:col-span-1"
+          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-slate-300 px-3 font-display text-xs font-semibold text-slate-600 transition enabled:hover:border-red-300 enabled:hover:bg-red-50 enabled:hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-45 dark:text-[#cbd5e1] dark:enabled:hover:bg-red-950/40 @xl:col-span-2 @5xl:col-span-1"
         >
           <HiOutlineXMark className="h-4 w-4" /> Limpiar
         </button>
