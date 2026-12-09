@@ -2,11 +2,14 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState, type ReactNode } from "react";
-import { HiOutlineBars3BottomLeft } from "react-icons/hi2";
+import { HiXMark } from "react-icons/hi2";
 import { BarraLateral } from "./BarraLateral";
-import { BotonPantallaCompleta, BotonTema, ESTILO_BOTON_CABECERA, RelojCabecera } from "./ControlesCabecera";
+import { BotonPantallaCompleta, BotonTema, RelojCabecera } from "./ControlesCabecera";
+import { ESTILO_BOTON_CABECERA, ESTILO_ICONO_CABECERA } from "../ui/botonIconoCabecera";
 
-const TRANSICION = { duration: 0.34, ease: [0.22, 1, 0.36, 1] } as const;
+/** Curva alineada a ZEUS_SAFETY (sidebar enter). */
+const EASE_ZEUS = [0.16, 1, 0.3, 1] as const;
+const TRANSICION = { duration: 0.4, ease: EASE_ZEUS } as const;
 
 interface PropsMarco {
   children: ReactNode;
@@ -45,14 +48,15 @@ export function MarcoAplicacion({ children, accionesCabecera }: PropsMarco) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.28, ease: EASE_ZEUS }}
               onClick={() => setMenuMovilAbierto(false)}
             />
             <motion.aside
               key="menu-movil"
               className="fixed inset-y-0 left-0 z-50 w-72 shadow-2xl lg:hidden"
               initial={{ x: "-100%" }}
-              animate={{ x: 0, transition: TRANSICION }}
-              exit={{ x: "-100%", transition: { duration: 0.24 } }}
+              animate={{ x: 0, transition: { duration: 0.48, ease: EASE_ZEUS } }}
+              exit={{ x: "-100%", transition: { duration: 0.28, ease: EASE_ZEUS } }}
             >
               <BarraLateral colapsada={false} alNavegar={() => setMenuMovilAbierto(false)} variante="movil" />
             </motion.aside>
@@ -61,20 +65,51 @@ export function MarcoAplicacion({ children, accionesCabecera }: PropsMarco) {
       </AnimatePresence>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="relative z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200/80 bg-superficie px-4 shadow-[0_2px_8px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-300 sm:px-6">
-          <div className="flex items-center gap-3">
-            <button type="button" onClick={alternarMenu} aria-label="Mostrar u ocultar menú" title="Menú" className={ESTILO_BOTON_CABECERA}>
-              <HiOutlineBars3BottomLeft className="h-[18px] w-[18px] transition-transform duration-200 group-hover:scale-110" />
-            </button>
-            <p className="whitespace-nowrap font-display text-sm font-medium tracking-tight text-slate-700 sm:text-[15px]">
-              Sistema de Importaciones
-            </p>
-          </div>
-          <div className="flex items-center gap-2 lg:gap-3">
-            {accionesCabecera}
-            <BotonPantallaCompleta />
-            <BotonTema />
-            <RelojCabecera />
+        <header
+          className={`zeus-app-header relative flex items-center justify-between border-b border-gray-200/80 bg-white py-3 transition-colors duration-300 dark:border-slate-700/80 dark:bg-[#0f172a] ${
+            menuMovilAbierto ? "max-lg:z-0" : "z-50"
+          }`}
+          style={{
+            boxShadow: "0 2px 8px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04)",
+          }}
+        >
+          <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between pl-1 pr-2 sm:pl-1.5 sm:pr-3 md:pl-2 md:pr-4 lg:pl-2.5 lg:pr-5 xl:max-w-[1680px] xl:pl-3 xl:pr-6 2xl:max-w-[1920px] 2xl:pl-3.5 2xl:pr-7">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <button
+                type="button"
+                onClick={alternarMenu}
+                className={ESTILO_BOTON_CABECERA}
+                aria-label={menuMovilAbierto ? "Cerrar menú" : "Abrir menú"}
+                title="Menú"
+              >
+                {menuMovilAbierto ? (
+                  <HiXMark className={ESTILO_ICONO_CABECERA} strokeWidth={1.75} aria-hidden />
+                ) : (
+                  <svg
+                    className={ESTILO_ICONO_CABECERA}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path d="M4 7h16" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                    <path d="M4 12h10" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                    <path d="M4 17h16" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+                  </svg>
+                )}
+              </button>
+              <h1
+                className="zeus-app-header-title whitespace-nowrap text-sm font-medium tracking-tight text-slate-700 sm:text-[15px]"
+                style={{ fontFamily: "var(--font-poppins)" }}
+              >
+                Sistema de Importaciones
+              </h1>
+            </div>
+            <div className="flex items-center space-x-1.5 sm:space-x-2 lg:space-x-4">
+              {accionesCabecera}
+              <BotonPantallaCompleta />
+              <BotonTema />
+              <RelojCabecera />
+            </div>
           </div>
         </header>
 

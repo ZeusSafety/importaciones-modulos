@@ -78,102 +78,105 @@ export function PaginaCotizaciones({ vista }: { vista: VistaCotizacion }) {
   return (
     <div className="space-y-6">
       <Aparicion orden={0}>
-        <EncabezadoPagina
-          icono={<HiOutlineDocumentCurrencyDollar />}
-          titulo={config.titulo}
-          descripcion={config.descripcion}
-          acciones={
-            <>
-              <BotonDescarga
-                variante="excel"
-                icono={<FaFileExcel className="h-4 w-4" />}
-                texto="Exportar a Excel"
-                textoProceso="Exportando…"
-                disabled={sinRegistros}
-                alDescargar={() => exportar("excel")}
-                alFallar={alFallarExportacion}
-              />
-              <BotonDescarga
-                variante="pdf"
-                icono={<FaFilePdf className="h-4 w-4" />}
-                texto="Exportar a PDF"
-                textoProceso="Exportando…"
-                disabled={sinRegistros}
-                alDescargar={() => exportar("pdf")}
-                alFallar={alFallarExportacion}
-              />
-            </>
-          }
-        />
-      </Aparicion>
-
-      <ResultadoConsulta estado={estado} textoCargando="Cargando pre-negociaciones…" alReintentar={recargar}>
-        {() => {
-          const seleccionada = enTabla ? undefined : (filtradas.find((p) => p.id === seleccionadaId) ?? filtradas[0]);
-          return (
-            <div className="space-y-6">
-              <Aparicion orden={1}>
-                <PanelFiltrosPreNegociaciones
-                  filtros={filtros}
-                  alCambiar={setFiltros}
-                  paisesAdicionales={paisesAdicionales}
-                  placeholderBusqueda={`Producto, ${config.contraparte.toLowerCase()}, puerto…`}
+        <div
+          className="rounded-xl border border-gray-200/60 bg-white p-4 shadow-xl sm:rounded-2xl sm:p-6 dark:border-[#334155]/80 dark:bg-[#0f172a]"
+          style={{ boxShadow: "0px 4px 12px rgba(0,0,0,0.06)", fontFamily: "var(--font-poppins)" }}
+        >
+          <EncabezadoPagina
+            variante="incrustado"
+            icono={<HiOutlineDocumentCurrencyDollar />}
+            titulo={config.titulo}
+            descripcion={config.descripcion}
+            acciones={
+              <>
+                <BotonDescarga
+                  variante="excel"
+                  icono={<FaFileExcel className="h-4 w-4" />}
+                  texto="Exportar a Excel"
+                  textoProceso="Exportando…"
+                  disabled={sinRegistros}
+                  alDescargar={() => exportar("excel")}
+                  alFallar={alFallarExportacion}
                 />
-              </Aparicion>
+                <BotonDescarga
+                  variante="pdf"
+                  icono={<FaFilePdf className="h-4 w-4" />}
+                  texto="Exportar a PDF"
+                  textoProceso="Exportando…"
+                  disabled={sinRegistros}
+                  alDescargar={() => exportar("pdf")}
+                  alFallar={alFallarExportacion}
+                />
+              </>
+            }
+          />
 
-              <Aparicion orden={2}>
-                <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-superficie shadow-sm">
-                  <header className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zeus-celeste text-zeus-tinta">
-                        <HiOutlineListBullet className="h-[18px] w-[18px]" />
-                      </span>
-                      <div>
-                        <h2 className="font-display text-[15px] font-semibold text-slate-900">Pre-negociaciones</h2>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                          {filtradas.length === deLaVista.length ? filtradas.length : `${filtradas.length} de ${deLaVista.length}`} registro(s)
-                        </p>
+          <ResultadoConsulta estado={estado} textoCargando="Cargando pre-negociaciones…" alReintentar={recargar}>
+            {() => {
+              const seleccionada = enTabla ? undefined : (filtradas.find((p) => p.id === seleccionadaId) ?? filtradas[0]);
+              return (
+                <>
+                  <PanelFiltrosPreNegociaciones
+                    filtros={filtros}
+                    alCambiar={setFiltros}
+                    paisesAdicionales={paisesAdicionales}
+                    placeholderBusqueda={`Producto, ${config.contraparte.toLowerCase()}, puerto…`}
+                    sinMarco
+                  />
+
+                  <section className="overflow-hidden rounded-xl border border-gray-200/70 dark:border-[#334155]">
+                    <header className="flex items-center justify-between gap-3 border-b border-gray-200/70 px-4 py-3.5 dark:border-[#334155] sm:px-5">
+                      <div className="flex items-center gap-3">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-zeus-celeste text-zeus-tinta">
+                          <HiOutlineListBullet className="h-[18px] w-[18px]" />
+                        </span>
+                        <div>
+                          <h2 className="font-display text-[15px] font-semibold text-slate-900 dark:text-[#f1f5f9]">Pre-negociaciones</h2>
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                            {filtradas.length === deLaVista.length ? filtradas.length : `${filtradas.length} de ${deLaVista.length}`} registro(s)
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Boton variante="primario" icono={<HiOutlinePlus />} cargando={abriendoRegistro} onClick={() => void abrirRegistro()}>
-                        Registrar
-                      </Boton>
-                    </div>
-                  </header>
+                      <div className="flex items-center gap-2">
+                        <Boton variante="primario" icono={<HiOutlinePlus />} cargando={abriendoRegistro} onClick={() => void abrirRegistro()}>
+                          Registrar
+                        </Boton>
+                      </div>
+                    </header>
 
-                  <AnimatePresence mode="wait" initial={false}>
-                    {seleccionada ? (
-                      <motion.div key="detalle" exit={{ opacity: 0, transition: { duration: 0.16 } }}>
-                        <VistaMaestroDetalle
-                          preNegociaciones={filtradas}
-                          seleccionada={seleccionada}
-                          listaVisible
-                          alSeleccionar={seleccionar}
-                          alEditar={(p) => setModo({ tipo: "edicion", apertura: Date.now(), preNegociacion: p })}
-                          alDuplicar={(p) => void abrirRegistro(p)}
-                          duplicando={duplicando}
-                          alVolver={() => setEnTabla(true)}
-                        />
-                      </motion.div>
-                    ) : (
-                      <motion.div
-                        key="tabla"
-                        className="p-4 sm:p-5"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
-                        exit={{ opacity: 0, transition: { duration: 0.16 } }}
-                      >
-                        <TablaPreNegociaciones preNegociaciones={filtradas} alSeleccionar={seleccionar} />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </section>
-              </Aparicion>
-            </div>
-          );
-        }}
-      </ResultadoConsulta>
+                    <AnimatePresence mode="wait" initial={false}>
+                      {seleccionada ? (
+                        <motion.div key="detalle" exit={{ opacity: 0, transition: { duration: 0.16 } }}>
+                          <VistaMaestroDetalle
+                            preNegociaciones={filtradas}
+                            seleccionada={seleccionada}
+                            listaVisible
+                            alSeleccionar={seleccionar}
+                            alEditar={(p) => setModo({ tipo: "edicion", apertura: Date.now(), preNegociacion: p })}
+                            alDuplicar={(p) => void abrirRegistro(p)}
+                            duplicando={duplicando}
+                            alVolver={() => setEnTabla(true)}
+                          />
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key="tabla"
+                          className="p-4 sm:p-5"
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
+                          exit={{ opacity: 0, transition: { duration: 0.16 } }}
+                        >
+                          <TablaPreNegociaciones preNegociaciones={filtradas} alSeleccionar={seleccionar} />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </section>
+                </>
+              );
+            }}
+          </ResultadoConsulta>
+        </div>
+      </Aparicion>
 
       <ModalFormularioPreNegociacion modo={modo} paisesAdicionales={paisesAdicionales} alCerrar={() => setModo(null)} alGuardar={alGuardar} />
     </div>

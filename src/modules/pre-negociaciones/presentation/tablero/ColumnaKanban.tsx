@@ -2,7 +2,6 @@
 
 import { AnimatePresence } from "framer-motion";
 import { useState, type ReactNode } from "react";
-import { HiOutlineArrowDownTray } from "react-icons/hi2";
 import type { EstadoPreNegociacion } from "../../domain/valores";
 import { COLUMNAS_TABLERO } from "./columnasTablero";
 
@@ -17,11 +16,12 @@ interface PropsColumna {
 
 export function ColumnaKanban({ estado, cantidad, arrastrando, alSoltar, children }: PropsColumna) {
   const [encima, setEncima] = useState(false);
-  const { titulo, descripcion, icono: Icono, acento, fondoIcono, zonaActiva } = COLUMNAS_TABLERO[estado];
+  const col = COLUMNAS_TABLERO[estado];
+  const Icono = col.icono;
 
   return (
     <section
-      aria-label={titulo}
+      aria-label={col.titulo}
       onDragOver={(evento) => {
         if (!arrastrando) return;
         evento.preventDefault();
@@ -37,34 +37,38 @@ export function ColumnaKanban({ estado, cantidad, arrastrando, alSoltar, childre
         const id = evento.dataTransfer.getData("text/plain");
         if (id) alSoltar(id);
       }}
-      className="flex min-w-[85%] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/70 shadow-sm sm:min-w-[300px] xl:min-w-0 xl:flex-1 xl:basis-0"
+      className={`flex min-h-[260px] flex-col rounded-2xl border p-2.5 transition-all ${col.panel} ${
+        encima ? "ring-2 ring-[#002D5A] ring-offset-2 ring-offset-white dark:ring-sky-400 dark:ring-offset-slate-900" : ""
+      }`}
+      style={{ fontFamily: "var(--font-poppins)" }}
     >
-      <span className={`h-1 w-full ${acento}`} aria-hidden />
-      <header className="flex items-center gap-3 border-b border-slate-200/80 bg-superficie px-4 py-3">
-        <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${fondoIcono}`}>
-          <Icono className="h-[18px] w-[18px]" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="font-display text-sm font-semibold text-slate-900">{titulo}</h2>
-          <p className="truncate text-[11px] text-slate-500">{descripcion}</p>
+      <div className="px-1.5 pb-2.5 pt-1">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className={`inline-flex items-center gap-2 text-[13px] font-bold ${col.head}`}>
+            <span className={`h-2.5 w-2.5 rounded-full ${col.dot}`} />
+            {col.titulo}
+          </h2>
+          <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold tabular-nums text-slate-600 shadow-sm ring-1 ring-black/5 dark:bg-[#1e293b] dark:text-[#e2e8f0] dark:ring-white/10">
+            {cantidad}
+          </span>
         </div>
-        <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-slate-100 px-2 font-display text-xs font-bold text-slate-700">
-          {cantidad}
-        </span>
-      </header>
+        <p className="mt-0.5 text-[10px] text-slate-500 dark:text-[#94a3b8]">{col.descripcion}</p>
+      </div>
 
       <div
-        className={`scroll-zeus m-2 flex min-h-[420px] flex-1 flex-col gap-2.5 overflow-y-auto rounded-xl border-2 border-dashed p-1.5 transition-colors lg:max-h-[calc(100vh-320px)] ${
-          encima ? zonaActiva : arrastrando ? "border-slate-300/80" : "border-transparent"
+        className={`scroll-zeus -mx-1 max-h-[620px] flex-1 space-y-3 overflow-y-auto p-2 transition-colors ${
+          encima ? `rounded-xl border-2 border-dashed ${col.zona}` : ""
         }`}
       >
         <AnimatePresence initial={false} mode="popLayout">
           {children}
         </AnimatePresence>
         {cantidad === 0 && (
-          <div className="flex flex-1 flex-col items-center justify-center gap-2 py-10 text-center text-slate-400">
-            <HiOutlineArrowDownTray className="h-6 w-6" />
-            <p className="text-xs">{arrastrando ? "Suelte aquí la tarjeta" : "Sin pre-negociaciones"}</p>
+          <div className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-slate-300/80 py-10 text-center dark:border-slate-600">
+            <Icono className={`h-6 w-6 ${col.head} opacity-60`} />
+            <p className="text-[11px] font-medium text-slate-400">
+              {arrastrando ? "Suelte aquí la tarjeta" : "Sin pre-negociaciones"}
+            </p>
           </div>
         )}
       </div>
