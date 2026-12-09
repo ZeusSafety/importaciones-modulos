@@ -101,7 +101,7 @@ export function MenuTarjeta({ etiqueta, estadoActual, deshabilitado, alVer, alMo
                   Mover a
                 </p>
                 {destinos.map((estado) => {
-                  const { titulo, icono: Icono, fondoIcono } = COLUMNAS_TABLERO[estado];
+                  const { titulo, icono: Icono, pill, dot } = COLUMNAS_TABLERO[estado];
                   return (
                     <button
                       key={estado}
@@ -110,7 +110,8 @@ export function MenuTarjeta({ etiqueta, estadoActual, deshabilitado, alVer, alMo
                       onClick={() => elegir(() => alMover(estado))}
                       className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium text-slate-700 transition hover:bg-slate-100"
                     >
-                      <span className={`flex h-6 w-6 items-center justify-center rounded-md ${fondoIcono}`}>
+                      <span className={`flex h-6 w-6 items-center justify-center rounded-md ${pill}`}>
+                        <span className={`mr-0 h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden />
                         <Icono className="h-3.5 w-3.5" />
                       </span>
                       {titulo}

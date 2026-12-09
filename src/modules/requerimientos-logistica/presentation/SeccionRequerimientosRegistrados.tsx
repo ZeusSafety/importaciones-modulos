@@ -32,6 +32,7 @@ export function SeccionRequerimientosRegistrados({
 
   return (
     <TarjetaSeccion
+      variante="incrustado"
       icono={<HiOutlineInboxStack />}
       titulo="Requerimientos Importaciones registrados"
       subtitulo={`${requerimientos.length} registro(s) · ${pendientes} pendiente(s) de aprobación`}
