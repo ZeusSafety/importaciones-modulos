@@ -1,0 +1,4 @@
+#!/bin/sh
+# Instalado por scripts/seguridad/install-hooks.mjs — no editar a mano.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec node scripts/seguridad/hook-pre-push.mjs "$@"
