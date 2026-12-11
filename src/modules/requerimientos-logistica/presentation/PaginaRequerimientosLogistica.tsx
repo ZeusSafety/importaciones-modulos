@@ -226,57 +226,61 @@ export function PaginaRequerimientosLogistica() {
   return (
     <div className="space-y-6">
       <Aparicion orden={0}>
-        <EncabezadoPagina
-          icono={<HiOutlineClipboardDocumentCheck />}
-          titulo="Requerimientos Importaciones"
-          descripcion="Registre el control mensual de stock y genere el formato REG_LOG en PDF."
-          acciones={
-            <>
-              <BotonDescarga
-                variante="excel"
-                icono={<FaFileExcel className="h-4 w-4" />}
-                texto="Exportar a Excel"
-                textoProceso="Exportando…"
-                disabled={registrados.length === 0}
-                alDescargar={() => exportar("excel")}
-                alFallar={alFallarExportacion}
-              />
-              <BotonDescarga
-                variante="pdf"
-                icono={<FaFilePdf className="h-4 w-4" />}
-                texto="Exportar a PDF"
-                textoProceso="Exportando…"
-                disabled={registrados.length === 0}
-                alDescargar={() => exportar("pdf")}
-                alFallar={alFallarExportacion}
-              />
-            </>
-          }
-        />
-      </Aparicion>
-
-      <Aparicion orden={1}>
-        <div ref={seccionRegistro} className="scroll-mt-24">
-          <SeccionRegistroRequerimiento
-            formulario={formulario}
-            preparandoVistaPrevia={preparandoVistaPrevia}
-            alSolicitarVistaPrevia={solicitarVistaPrevia}
+        <div
+          className="rounded-xl border border-gray-200/60 bg-white p-4 shadow-xl sm:rounded-2xl sm:p-6 dark:border-[#334155]/80 dark:bg-[#0f172a]"
+          style={{ boxShadow: "0px 4px 12px rgba(0,0,0,0.06)", fontFamily: "var(--font-poppins)" }}
+        >
+          <EncabezadoPagina
+            variante="incrustado"
+            icono={<HiOutlineClipboardDocumentCheck />}
+            titulo="Requerimientos Importaciones"
+            descripcion="Registre el control mensual de stock y genere el formato REG_LOG en PDF."
+            acciones={
+              <>
+                <BotonDescarga
+                  variante="excel"
+                  icono={<FaFileExcel className="h-4 w-4" />}
+                  texto="Exportar a Excel"
+                  textoProceso="Exportando…"
+                  disabled={registrados.length === 0}
+                  alDescargar={() => exportar("excel")}
+                  alFallar={alFallarExportacion}
+                />
+                <BotonDescarga
+                  variante="pdf"
+                  icono={<FaFilePdf className="h-4 w-4" />}
+                  texto="Exportar a PDF"
+                  textoProceso="Exportando…"
+                  disabled={registrados.length === 0}
+                  alDescargar={() => exportar("pdf")}
+                  alFallar={alFallarExportacion}
+                />
+              </>
+            }
           />
-        </div>
-      </Aparicion>
 
-      <Aparicion orden={2}>
-        <ResultadoConsulta estado={estado} textoCargando="Cargando requerimientos…" alReintentar={recargar}>
-          {(requerimientos) => (
-            <SeccionRequerimientosRegistrados
-              requerimientos={requerimientos}
-              alVer={(requerimiento) => void verRequerimiento(requerimiento)}
-              alAprobar={setPorAprobar}
-              alDuplicar={(requerimiento) => void duplicar(requerimiento)}
-              duplicandoId={duplicandoId}
+          <div ref={seccionRegistro} className="scroll-mt-24">
+            <SeccionRegistroRequerimiento
+              formulario={formulario}
+              preparandoVistaPrevia={preparandoVistaPrevia}
+              alSolicitarVistaPrevia={solicitarVistaPrevia}
             />
-          )}
-        </ResultadoConsulta>
+          </div>
+
+          <div className="mt-6">
+            <ResultadoConsulta estado={estado} textoCargando="Cargando requerimientos…" alReintentar={recargar}>
+              {(requerimientos) => (
+                <SeccionRequerimientosRegistrados
+                  requerimientos={requerimientos}
+                  alVer={(requerimiento) => void verRequerimiento(requerimiento)}
+                  alAprobar={setPorAprobar}
+                  alDuplicar={(requerimiento) => void duplicar(requerimiento)}
+                  duplicandoId={duplicandoId}
+                />
+              )}
+            </ResultadoConsulta>
+          </div>
+        </div>
       </Aparicion>
 
       <ModalAprobarRequerimiento

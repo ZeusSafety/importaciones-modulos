@@ -1,22 +1,22 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { HiOutlineArrowUturnLeft, HiOutlineChevronDown } from "react-icons/hi2";
+import type { IconType } from "react-icons";
+import { HiOutlineArrowUturnLeft } from "react-icons/hi2";
 import { URL_REGRESO_IMPORTACION } from "../configuracion";
 import { esRutaActiva, RUTAS, SECCIONES_NAVEGACION, type EnlaceNavegacion } from "./navegacion";
 
 interface PropsBarraLateral {
   colapsada: boolean;
   alNavegar?: () => void;
-  /** Distingue la instancia móvil de la de escritorio para que el indicador animado no salte entre ambas. */
+  /** Distingue la instancia móvil de la de escritorio. */
   variante: "escritorio" | "movil";
 }
 
-export function BarraLateral({ colapsada, alNavegar, variante }: PropsBarraLateral) {
+export function BarraLateral({ colapsada, alNavegar }: PropsBarraLateral) {
   const rutaActual = usePathname();
   const [cotizacionesAbiertas, setCotizacionesAbiertas] = useState(() => esRutaActiva(rutaActual, RUTAS.cotizaciones));
   const [rutaVista, setRutaVista] = useState(rutaActual);
@@ -26,44 +26,57 @@ export function BarraLateral({ colapsada, alNavegar, variante }: PropsBarraLater
   }
 
   return (
-    <div className="flex h-full flex-col bg-superficie">
-      <div className={`flex h-20 shrink-0 items-center justify-center border-b border-slate-100 ${colapsada ? "px-2" : "px-6"}`}>
-        <Link href="/" onClick={alNavegar} className="block" aria-label="Ir al inicio">
+    <div className="zeus-sidebar flex h-full flex-col bg-white dark:bg-[#0f172a]">
+      <Link
+        href="/"
+        onClick={alNavegar}
+        className="zeus-sidebar-logo-btn flex w-full shrink-0 justify-center border-b border-gray-200 bg-white px-3 pb-1.5 pt-1.5 transition-colors duration-200 sm:px-4 sm:pb-2 sm:pt-2 dark:border-slate-700/80 dark:bg-inherit"
+        aria-label="Ir al inicio"
+      >
+        <div
+          className={`zeus-sidebar-logo-wrap relative transform transition-all duration-300 hover:scale-105 ${
+            colapsada ? "h-10 w-10 sm:h-11 sm:w-11" : "h-20 w-20 sm:h-28 sm:w-28 lg:h-32 lg:w-32"
+          }`}
+        >
           <Image
             src="/images/logo-zeus-safety.png"
             alt="Zeus Safety"
-            width={colapsada ? 52 : 128}
-            height={colapsada ? 24 : 58}
+            fill
+            sizes="128px"
             priority
-            className="h-auto transition-all duration-300 dark:hidden"
+            className="zeus-sidebar-logo-light object-contain dark:hidden"
           />
           <Image
             src="/images/logo-zeus-safety-blanco.png"
             alt="Zeus Safety"
-            width={colapsada ? 52 : 128}
-            height={colapsada ? 24 : 58}
+            fill
+            sizes="128px"
             priority
-            className="hidden h-auto transition-all duration-300 dark:block"
+            className="zeus-sidebar-logo-dark hidden object-contain dark:block"
           />
-        </Link>
-      </div>
+        </div>
+      </Link>
 
-      <nav className="scroll-zeus flex-1 overflow-y-auto px-3 py-5">
+      <nav className="scroll-zeus flex-1 overflow-y-auto">
         {SECCIONES_NAVEGACION.map((seccion) => (
-          <div key={seccion.titulo} className="mb-6">
-            <p
-              className={`mb-2 px-3 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 ${colapsada ? "text-center" : ""}`}
-            >
-              {colapsada ? "•" : seccion.titulo}
-            </p>
-            <ul className="space-y-1">
+          <div key={seccion.titulo}>
+            <div className="zeus-sidebar-nav-header border-b border-gray-100 px-3 pb-1 pt-2 sm:px-4 sm:pt-3 dark:border-[#334155]">
+              <h3
+                className={`zeus-sidebar-section-title text-[10px] font-bold uppercase tracking-widest text-gray-700 sm:text-xs ${
+                  colapsada ? "text-center" : ""
+                }`}
+                style={{ fontFamily: "var(--font-poppins)" }}
+              >
+                {colapsada ? "•" : seccion.titulo}
+              </h3>
+            </div>
+            <ul className="space-y-1 px-2 pb-2 pt-1">
               {seccion.enlaces.map((enlace) => (
                 <li key={enlace.ruta}>
                   <EnlaceMenu
                     enlace={enlace}
                     rutaActual={rutaActual}
                     colapsada={colapsada}
-                    variante={variante}
                     alNavegar={alNavegar}
                     submenuAbierto={cotizacionesAbiertas}
                     alAlternarSubmenu={() => setCotizacionesAbiertas((abierto) => !abierto)}
@@ -75,27 +88,44 @@ export function BarraLateral({ colapsada, alNavegar, variante }: PropsBarraLater
         ))}
       </nav>
 
-      <div className={`shrink-0 border-t border-slate-100 ${colapsada ? "p-3" : "p-4"}`}>
+      <div className="zeus-sidebar-footer flex-shrink-0 space-y-2 border-t border-gray-200/80 bg-white p-2.5 sm:p-3 dark:border-[#334155] dark:bg-[#0f172a]">
         <a
           href={URL_REGRESO_IMPORTACION}
           title="Regresar a Importación"
-          className={`group relative flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-br from-zeus-azul to-zeus-azul-medio text-white shadow-md shadow-zeus-azul/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-zeus-azul/30 ${
-            colapsada ? "h-12 justify-center" : "px-3.5 py-3"
+          className={`zeus-sidebar-logout-btn flex w-full items-center rounded-xl bg-[#002D5A] text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#003B75] hover:shadow-md active:scale-[0.99] ${
+            colapsada ? "justify-center px-2 py-2.5" : "justify-center gap-2 px-3 py-2.5"
           }`}
+          style={{ fontFamily: "var(--font-poppins)" }}
         >
-          <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-zeus-dorado transition-transform duration-300 group-hover:scale-x-100" />
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/20 transition-transform duration-300 group-hover:-translate-x-0.5">
-            <HiOutlineArrowUturnLeft className="h-4 w-4" />
-          </span>
-          {!colapsada && (
-            <span className="min-w-0">
-              <span className="block font-display text-xs font-semibold">Regresar a Importación</span>
-              <span className="block truncate text-[10px] text-white/70">Volver al sistema Zeus</span>
-            </span>
-          )}
+          <HiOutlineArrowUturnLeft className="h-4 w-4 flex-shrink-0" aria-hidden />
+          {!colapsada && <span>Regresar a Importación</span>}
         </a>
       </div>
     </div>
+  );
+}
+
+function IconoModulo({
+  Icono,
+  activo,
+  compacto = false,
+}: {
+  Icono: IconType;
+  activo: boolean;
+  compacto?: boolean;
+}) {
+  return (
+    <span
+      className={`zeus-sidebar-mod-icon relative flex shrink-0 items-center justify-center overflow-hidden rounded-[10px] border shadow-sm ${
+        compacto ? "h-7 w-7" : "h-8 w-8 sm:h-9 sm:w-9"
+      } ${
+        activo
+          ? "zeus-sidebar-mod-icon--active border-[#002D5A] bg-[#002D5A] text-white"
+          : "border-[rgb(0_45_90_/_0.08)] bg-[#E9F1FF] text-[#002D5A]"
+      }`}
+    >
+      <Icono className={`zeus-sidebar-mod-icon__glyph relative z-[1] ${compacto ? "h-3.5 w-3.5" : "h-[18px] w-[18px]"}`} />
+    </span>
   );
 }
 
@@ -103,7 +133,6 @@ function EnlaceMenu({
   enlace,
   rutaActual,
   colapsada,
-  variante,
   alNavegar,
   submenuAbierto,
   alAlternarSubmenu,
@@ -111,7 +140,6 @@ function EnlaceMenu({
   enlace: EnlaceNavegacion;
   rutaActual: string;
   colapsada: boolean;
-  variante: "escritorio" | "movil";
   alNavegar?: () => void;
   submenuAbierto: boolean;
   alAlternarSubmenu: () => void;
@@ -119,43 +147,56 @@ function EnlaceMenu({
   const Icono = enlace.icono;
   const hijos = enlace.hijos ?? [];
   const tieneHijos = hijos.length > 0;
-  const activo = esRutaActiva(rutaActual, enlace.ruta);
+  const rutaActiva = esRutaActiva(rutaActual, enlace.ruta);
+  /** Como ZEUS: el padre se marca activo también con el desplegable abierto. */
+  const activo = rutaActiva || (tieneHijos && submenuAbierto);
   const destino = tieneHijos ? (hijos[0]?.ruta ?? enlace.ruta) : enlace.ruta;
-  const clase = `group relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13px] font-medium transition-colors ${
-    colapsada ? "justify-center" : ""
-  } ${activo ? "text-zeus-tinta" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"}`;
+
+  const clase = `zeus-sidebar-module-btn group flex w-full items-center justify-between rounded-lg border-l-4 px-2 py-1.5 text-left transition-all duration-200 hover:shadow-md active:scale-[0.98] sm:px-2.5 sm:py-2 ${
+    colapsada ? "justify-center border-transparent" : ""
+  } ${
+    activo
+      ? "zeus-sidebar-module-btn--active border-[#002D5A] bg-[#E9F1FF] text-[#001F3D] shadow-sm"
+      : "border-transparent text-gray-700 hover:border-transparent hover:bg-[#E9F1FF] hover:text-[#001F3D]"
+  }`;
 
   const contenido = (
-    <>
-      {activo && (
-        <motion.span
-          layoutId={`indicador-navegacion-${variante}`}
-          className="absolute inset-0 rounded-xl bg-zeus-celeste"
-          transition={{ type: "spring", stiffness: 420, damping: 36 }}
+    <div className={`flex min-w-0 flex-1 items-center ${colapsada ? "justify-center" : "space-x-2"}`}>
+      <IconoModulo Icono={Icono} activo={activo} />
+      {!colapsada && (
+        <span
+          className="zeus-sidebar-module-label break-words text-xs font-medium leading-snug"
+          style={{ fontFamily: "var(--font-poppins)" }}
         >
-          <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-zeus-azul" />
-        </motion.span>
+          {enlace.etiqueta}
+        </span>
       )}
-      <span
-        className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-zeus-azul-medio to-zeus-azul text-white shadow-md shadow-zeus-azul/25 transition-transform duration-200 group-hover:scale-105 ${
-          activo ? "ring-2 ring-zeus-dorado/80 ring-offset-1 ring-offset-zeus-celeste" : ""
-        }`}
-      >
-        <Icono className="h-[17px] w-[17px]" />
-      </span>
-      {!colapsada && <span className="relative font-display">{enlace.etiqueta}</span>}
       {tieneHijos && !colapsada && (
-        <HiOutlineChevronDown
-          className={`relative ml-auto h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 ${submenuAbierto ? "text-slate-600" : "rotate-180"}`}
-        />
+        <svg
+          className={`zeus-sidebar-chevron ml-auto h-4 w-4 shrink-0 text-gray-400 transition-all duration-200 ${
+            submenuAbierto ? "rotate-180 text-[#002D5A]" : "group-hover:text-[#002D5A]"
+          }`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
       )}
-    </>
+    </div>
   );
 
   return (
     <>
       {tieneHijos && !colapsada ? (
-        <button type="button" className={clase} aria-expanded={submenuAbierto} title={enlace.etiqueta} onClick={alAlternarSubmenu}>
+        <button
+          type="button"
+          className={clase}
+          aria-expanded={submenuAbierto}
+          title={enlace.etiqueta}
+          onClick={alAlternarSubmenu}
+        >
           {contenido}
         </button>
       ) : (
@@ -163,38 +204,34 @@ function EnlaceMenu({
           {contenido}
         </Link>
       )}
-      <AnimatePresence initial={false}>
-        {tieneHijos && submenuAbierto && !colapsada && (
-          <motion.ul
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-1 ml-2 space-y-0.5 overflow-hidden rounded-lg border border-[#f3f4f6] bg-[#f3f4f6] py-1.5 dark:border-[#334155] dark:bg-[#1e293b]"
-          >
-            {hijos.map((hijo) => {
-              const activoHijo = rutaActual === hijo.ruta;
-              const IconoHijo = hijo.icono;
-              return (
-                <li key={hijo.ruta}>
-                  <Link
-                    href={hijo.ruta}
-                    onClick={alNavegar}
-                    className={`flex w-full items-center gap-2 rounded-md border-l-4 py-2 pl-2 pr-3 text-xs font-medium transition-all duration-200 ${
-                      activoHijo
-                        ? "border-[#002D5A] bg-[#d1d5db] text-[#111827] dark:border-[#3b82f6] dark:bg-[#334155] dark:text-[#f1f5f9]"
-                        : "border-transparent text-[#4b5563] hover:border-[#002D5A] hover:bg-[#E9F1FF] hover:text-[#001F3D] dark:text-[#94a3b8] dark:hover:border-[#3b82f6] dark:hover:bg-[#3b82f6]/15 dark:hover:text-[#e2e8f0]"
-                    }`}
-                  >
-                    <IconoHijo className={`h-4 w-4 shrink-0 ${activoHijo ? "text-[#002D5A] dark:text-[#93c5fd]" : "text-[#6b7280] dark:text-[#94a3b8]"}`} />
-                    <span className="text-left leading-snug">{hijo.etiqueta}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+
+      {tieneHijos && submenuAbierto && !colapsada && (
+        <ul className="zeus-sidebar-submenu-panel mt-1 ml-1.5 space-y-0.5 rounded-lg border border-gray-100 bg-gray-100 py-1 sm:ml-2 sm:py-1.5">
+          {hijos.map((hijo) => {
+            const activoHijo = rutaActual === hijo.ruta;
+            const IconoHijo = hijo.icono;
+            return (
+              <li key={hijo.ruta}>
+                <Link
+                  href={hijo.ruta}
+                  onClick={alNavegar}
+                  className={`zeus-sidebar-subitem flex w-full items-center space-x-2 rounded-md border-l-4 py-2 pl-2 pr-3 text-xs font-medium transition-all duration-200 ${
+                    activoHijo
+                      ? "zeus-sidebar-subitem--active border-[#002D5A] bg-gray-300 text-gray-900"
+                      : "border-transparent text-gray-700 hover:border-[#002D5A] hover:bg-[#E9F1FF] hover:text-[#001F3D]"
+                  }`}
+                  style={{ fontFamily: "var(--font-poppins)" }}
+                >
+                  <span className={`flex-shrink-0 ${activoHijo ? "text-gray-900" : "text-gray-500"}`}>
+                    <IconoHijo className="h-4 w-4" />
+                  </span>
+                  <span className="text-left leading-snug">{hijo.etiqueta}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </>
   );
 }
