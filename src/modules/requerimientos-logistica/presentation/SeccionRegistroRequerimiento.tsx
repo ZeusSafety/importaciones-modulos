@@ -5,7 +5,6 @@ import { useState } from "react";
 import {
   HiOutlineArchiveBox,
   HiOutlineArrowTrendingDown,
-  HiOutlineClipboardDocumentList,
   HiOutlineCube,
   HiOutlineDocumentDuplicate,
   HiOutlineDocumentText,
@@ -21,7 +20,7 @@ import { AreaTextoMayusculas, Campo, EntradaTexto, ValorSoloLectura } from "@/mo
 import { Insignia, type TonoInsignia } from "@/modules/shared/presentation/ui/Insignia";
 import { useNotificaciones } from "@/modules/shared/presentation/ui/Notificaciones";
 import { Selector } from "@/modules/shared/presentation/ui/Selector";
-import { EstadoVacio, TarjetaSeccion } from "@/modules/shared/presentation/ui/Superficies";
+import { EstadoVacio } from "@/modules/shared/presentation/ui/Superficies";
 import { AREAS, DISPONIBILIDADES, MESES, type Disponibilidad } from "../domain/valores";
 import { BuscadorProducto } from "./BuscadorProducto";
 import type { useFormularioRequerimiento } from "./useFormularioRequerimiento";
@@ -59,11 +58,7 @@ export function SeccionRegistroRequerimiento({ formulario, preparandoVistaPrevia
   };
 
   return (
-    <TarjetaSeccion
-      icono={<HiOutlineClipboardDocumentList />}
-      titulo="Registro requerimientos"
-      subtitulo="Control mensual de stock"
-    >
+    <div>
       <AnimatePresence initial={false}>
         {duplicadoDe !== null && (
           <motion.div
@@ -90,50 +85,53 @@ export function SeccionRegistroRequerimiento({ formulario, preparandoVistaPrevia
         )}
       </AnimatePresence>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <Campo etiqueta="Mes">
-          {(id) => (
-            <Selector id={id} valor={cabecera.mes} opciones={MESES} marcador="Seleccione el mes" alCambiar={(mes) => actualizarCabecera("mes", mes)} />
-          )}
-        </Campo>
-        <Campo etiqueta="Área">
-          {(id) => (
-            <Selector id={id} valor={cabecera.area} opciones={AREAS} marcador="Seleccione el área" alCambiar={(area) => actualizarCabecera("area", area)} />
-          )}
-        </Campo>
-        <Campo etiqueta="Responsable">
-          {(id) => <EntradaTexto id={id} mayusculas valor={cabecera.responsable} alCambiar={(v) => actualizarCabecera("responsable", v)} placeholder="NOMBRE DEL RESPONSABLE" />}
-        </Campo>
-        <Campo etiqueta="Revisado por">
-          {(id) => <EntradaTexto id={id} mayusculas valor={cabecera.revisadoPor} alCambiar={(v) => actualizarCabecera("revisadoPor", v)} placeholder="NOMBRE DEL REVISOR" />}
-        </Campo>
-        <Campo etiqueta="Observaciones / comentarios" className="md:col-span-2">
-          {(id) => (
-            <AreaTextoMayusculas id={id} filas={2} redimensionable valor={cabecera.observaciones} alCambiar={(v) => actualizarCabecera("observaciones", v)} placeholder="OBSERVACIONES O COMENTARIOS DEL REQUERIMIENTO" />
-          )}
-        </Campo>
-        <Campo etiqueta="Firma del responsable" ayuda="Opcional. Sin firma, en el PDF sale solo el nombre.">
-          {(id) => (
-            <BotonFirma
-              id={id}
-              cargo="Elaborado por"
-              firmante={cabecera.responsable}
-              valor={cabecera.firmaResponsable}
-              alCambiar={(firma) => actualizarCabecera("firmaResponsable", firma)}
-            />
-          )}
-        </Campo>
-        <Campo etiqueta="Firma del revisor" ayuda="Opcional. Sin firma, en el PDF sale solo el nombre.">
-          {(id) => (
-            <BotonFirma
-              id={id}
-              cargo="Revisado por"
-              firmante={cabecera.revisadoPor}
-              valor={cabecera.firmaRevisor}
-              alCambiar={(firma) => actualizarCabecera("firmaRevisor", firma)}
-            />
-          )}
-        </Campo>
+      {/* Panel inset como filtros ZEUS (dentro del contenedor blanco de página) */}
+      <div className="rounded-lg border border-slate-200/80 bg-slate-50/60 p-2.5 sm:rounded-xl sm:p-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <Campo etiqueta="Mes">
+            {(id) => (
+              <Selector id={id} valor={cabecera.mes} opciones={MESES} marcador="Seleccione el mes" alCambiar={(mes) => actualizarCabecera("mes", mes)} />
+            )}
+          </Campo>
+          <Campo etiqueta="Área">
+            {(id) => (
+              <Selector id={id} valor={cabecera.area} opciones={AREAS} marcador="Seleccione el área" alCambiar={(area) => actualizarCabecera("area", area)} />
+            )}
+          </Campo>
+          <Campo etiqueta="Responsable">
+            {(id) => <EntradaTexto id={id} mayusculas valor={cabecera.responsable} alCambiar={(v) => actualizarCabecera("responsable", v)} placeholder="NOMBRE DEL RESPONSABLE" />}
+          </Campo>
+          <Campo etiqueta="Revisado por">
+            {(id) => <EntradaTexto id={id} mayusculas valor={cabecera.revisadoPor} alCambiar={(v) => actualizarCabecera("revisadoPor", v)} placeholder="NOMBRE DEL REVISOR" />}
+          </Campo>
+          <Campo etiqueta="Observaciones / comentarios" className="md:col-span-2">
+            {(id) => (
+              <AreaTextoMayusculas id={id} filas={2} redimensionable valor={cabecera.observaciones} alCambiar={(v) => actualizarCabecera("observaciones", v)} placeholder="OBSERVACIONES O COMENTARIOS DEL REQUERIMIENTO" />
+            )}
+          </Campo>
+          <Campo etiqueta="Firma del responsable" ayuda="Opcional. Sin firma, en el PDF sale solo el nombre.">
+            {(id) => (
+              <BotonFirma
+                id={id}
+                cargo="Elaborado por"
+                firmante={cabecera.responsable}
+                valor={cabecera.firmaResponsable}
+                alCambiar={(firma) => actualizarCabecera("firmaResponsable", firma)}
+              />
+            )}
+          </Campo>
+          <Campo etiqueta="Firma del revisor" ayuda="Opcional. Sin firma, en el PDF sale solo el nombre.">
+            {(id) => (
+              <BotonFirma
+                id={id}
+                cargo="Revisado por"
+                firmante={cabecera.revisadoPor}
+                valor={cabecera.firmaRevisor}
+                alCambiar={(firma) => actualizarCabecera("firmaRevisor", firma)}
+              />
+            )}
+          </Campo>
+        </div>
       </div>
 
       <div className="mt-6 rounded-2xl border border-dashed border-zeus-azul/25 bg-zeus-celeste/30 p-4">
@@ -249,6 +247,6 @@ export function SeccionRegistroRequerimiento({ formulario, preparandoVistaPrevia
           Registrar requerimiento
         </Boton>
       </div>
-    </TarjetaSeccion>
+    </div>
   );
 }

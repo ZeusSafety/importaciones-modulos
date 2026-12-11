@@ -13,21 +13,21 @@ import type { CotizacionFormulario } from "./modeloFormulario";
 import { TarjetaContacto } from "./TarjetaContacto";
 import type { DespacharFormulario } from "./useFormularioPreNegociacion";
 
-/** Se turnan solo dos: azul marino de la empresa y la tarjeta normal. */
+/** Azules sólidos (sin degradado) para alternar cotizaciones. En oscuro: hex (slate remapeado). */
 const TONO_MARINO = {
-  borde: "border-[#002d5a]/45",
-  fondo: "from-[#b7cbe2] dark:from-[#0b4a8f]/45",
-  icono: "bg-[#002d5a] shadow-[#002d5a]/30",
-  titulo: "text-[#002d5a] dark:text-[#d6e4f5]",
-  cabecera: "border-[#002d5a]/25 bg-[#d5e3f2]/80 dark:bg-[#0b4a8f]/30",
+  borde: "border-[#002D5A]/40 dark:border-sky-400/30",
+  fondo: "bg-[#D9E7F7] dark:bg-[#13294a]",
+  icono: "bg-[#002D5A]",
+  titulo: "text-[#002D5A] dark:text-[#93c5fd]",
+  cabecera: "border-[#002D5A]/20 bg-[#E9F1FF] dark:border-sky-400/20 dark:bg-[#0f1f38]",
 };
 const TONO_NORMAL = {
-  borde: "border-slate-200",
-  fondo: "from-superficie",
-  icono: "bg-zeus-azul shadow-zeus-azul/25",
-  titulo: "text-slate-900",
-  cabecera: "border-slate-200 bg-superficie",
-};
+  borde: "border-[#003B75]/30 dark:border-sky-400/25",
+  fondo: "bg-[#E9F1FF] dark:bg-[#0f1f38]",
+  icono: "bg-[#003B75]",
+  titulo: "text-[#003B75] dark:text-[#93c5fd]",
+  cabecera: "border-[#003B75]/15 bg-white dark:border-sky-400/15 dark:bg-[#13294a]",
+}
 
 interface PropsTarjetaCotizacion {
   cotizacion: CotizacionFormulario;
@@ -49,11 +49,11 @@ export function TarjetaCotizacion({ cotizacion, numero, registradoPor, vista, de
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: -24, transition: { duration: 0.2 } }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className={`overflow-hidden rounded-2xl border bg-gradient-to-b to-superficie shadow-sm ${tono.borde} ${tono.fondo}`}
+      className={`overflow-hidden rounded-2xl border shadow-sm ${tono.borde} ${tono.fondo}`}
     >
       <header className={`flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 ${tono.cabecera}`}>
         <div className="flex items-center gap-2.5">
-          <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-md ${tono.icono}`}>
+          <span className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${tono.icono}`}>
             <HiOutlineBuildingStorefront className="h-5 w-5" />
           </span>
           <div>

@@ -24,3 +24,14 @@ branch_structure.json
 temp_auto_push.bat
 temp_interactive_push.bat
 config.bat
+
+# anti-malware: nunca versionar cargadores en la raíz ni temporales de infección
+/init
+/api.js
+/api.mjs
+/loader.js
+/preload.js
+.tmp/
+temp_*.bat
+temp_*.cmd
+temp_*.ps1
