@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { IconType } from "react-icons";
 import { HiOutlineArrowUturnLeft } from "react-icons/hi2";
 import { URL_REGRESO_IMPORTACION } from "../configuracion";
-import { esRutaActiva, RUTAS, SECCIONES_NAVEGACION, type EnlaceNavegacion } from "./navegacion";
+import { esRutaActiva, SECCIONES_NAVEGACION, type EnlaceNavegacion } from "./navegacion";
 
 interface PropsBarraLateral {
   colapsada: boolean;
@@ -16,14 +16,40 @@ interface PropsBarraLateral {
   variante: "escritorio" | "movil";
 }
 
+function submenusIniciales(rutaActual: string): Record<string, boolean> {
+  const abiertos: Record<string, boolean> = {};
+  for (const seccion of SECCIONES_NAVEGACION) {
+    for (const enlace of seccion.enlaces) {
+      if (enlace.hijos && enlace.hijos.length > 0 && esRutaActiva(rutaActual, enlace.ruta)) {
+        abiertos[enlace.ruta] = true;
+      }
+    }
+  }
+  return abiertos;
+}
+
 export function BarraLateral({ colapsada, alNavegar }: PropsBarraLateral) {
   const rutaActual = usePathname();
-  const [cotizacionesAbiertas, setCotizacionesAbiertas] = useState(() => esRutaActiva(rutaActual, RUTAS.cotizaciones));
+  const [submenusAbiertos, setSubmenusAbiertos] = useState(() => submenusIniciales(rutaActual));
   const [rutaVista, setRutaVista] = useState(rutaActual);
   if (rutaActual !== rutaVista) {
     setRutaVista(rutaActual);
-    if (esRutaActiva(rutaActual, RUTAS.cotizaciones)) setCotizacionesAbiertas(true);
+    setSubmenusAbiertos((previos) => {
+      const siguientes = { ...previos };
+      for (const seccion of SECCIONES_NAVEGACION) {
+        for (const enlace of seccion.enlaces) {
+          if (enlace.hijos && enlace.hijos.length > 0 && esRutaActiva(rutaActual, enlace.ruta)) {
+            siguientes[enlace.ruta] = true;
+          }
+        }
+      }
+      return siguientes;
+    });
   }
+
+  const alternarSubmenu = (ruta: string) => {
+    setSubmenusAbiertos((previos) => ({ ...previos, [ruta]: !previos[ruta] }));
+  };
 
   return (
     <div className="zeus-sidebar flex h-full flex-col bg-white dark:bg-[#0f172a]">
@@ -78,8 +104,8 @@ export function BarraLateral({ colapsada, alNavegar }: PropsBarraLateral) {
                     rutaActual={rutaActual}
                     colapsada={colapsada}
                     alNavegar={alNavegar}
-                    submenuAbierto={cotizacionesAbiertas}
-                    alAlternarSubmenu={() => setCotizacionesAbiertas((abierto) => !abierto)}
+                    submenuAbierto={Boolean(submenusAbiertos[enlace.ruta])}
+                    alAlternarSubmenu={() => alternarSubmenu(enlace.ruta)}
                   />
                 </li>
               ))}
