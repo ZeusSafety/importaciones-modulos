@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Poppins } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import { SCRIPT_TEMA_INICIAL } from "@/modules/shared/presentation/tema/constantesTema";
 import { ProveedorNotificaciones } from "@/modules/shared/presentation/ui/Notificaciones";
@@ -36,10 +37,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_INICIAL }} />
-      </head>
       <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
+        <Script id="zeus-tema-inicial" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: SCRIPT_TEMA_INICIAL }} />
         <PantallaCarga />
         <ProveedorNotificaciones>{children}</ProveedorNotificaciones>
       </body>
