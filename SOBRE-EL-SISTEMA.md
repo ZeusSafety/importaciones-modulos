@@ -18,10 +18,11 @@ Hoy **no depende de un backend externo ni de una base de datos**: la API vive en
 | **Requerimientos Importaciones** | Control mensual de stock (`REG_LOG`): cabecera, productos, firmas digitales, vista previa PDF, registro, aprobación y exportación. |
 | **Cotizaciones** | Pre-negociaciones con **proveedores**, **agencias de carga** y **agencia de aduanas**: contactos, archivos, estados, filtros, maestro-detalle, Excel/PDF. |
 | **Tablero Kanban** | Arrastrar pre-negociaciones entre columnas (*En proceso*, *En pausa*, *Completado*, *Anulado*). |
+| **Coordinación de embarques** | Sección nueva con submódulos: *Registros de pagos*, *Itinerarios de embarque* y *Documentación aduanera* (pagos a proveedores y gastos en destino, registro de importaciones con sus productos y documentación aduanera con los 11 documentos por despacho; por ahora los datos se guardan en el navegador). |
 
 ---
 
-## Qué se anda haciendo ahora (homologación ZEUS)
+## Qué se anda haciendo ahora (homologación ZEUS + nuevos módulos)
 
 Trabajo de **paridad visual y UX** con el sistema ZEUS_SAFETY, sin reemplazar la lógica de negocio de importaciones:
 

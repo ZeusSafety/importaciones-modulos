@@ -20,10 +20,12 @@ interface PropsBuscadorProducto {
   id: string;
   codigosAgregados: ReadonlySet<string>;
   alSeleccionar: (producto: Producto | null) => void;
+  /** Producto con el que arranca el campo (p. ej. al editar un registro). Solo se lee al montar. */
+  productoInicial?: Producto | null;
 }
 
-export function BuscadorProducto({ id, codigosAgregados, alSeleccionar }: PropsBuscadorProducto) {
-  const [termino, setTermino] = useState("");
+export function BuscadorProducto({ id, codigosAgregados, alSeleccionar, productoInicial = null }: PropsBuscadorProducto) {
+  const [termino, setTermino] = useState(productoInicial?.nombre ?? "");
   const [abierto, setAbierto] = useState(false);
   const [busqueda, setBusqueda] = useState<EstadoBusqueda>({ tipo: "inactivo" });
 
